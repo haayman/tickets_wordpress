@@ -43,16 +43,24 @@ EOT;
   }
 }
 
-function array_any(array $array, callable $fn)
-{
-  foreach ($array as $value) {
-    if ($fn($value)) {
-      return true;
+if(!function_exists('array_any')) {
+  /**
+   * Check if any element in the array satisfies the given condition.
+   *
+   * @param array $array The array to check.
+   * @param callable $fn The function to apply to each element.
+   * @return bool True if any element satisfies the condition, false otherwise.
+   */
+  function array_any(array $array, callable $fn)
+  {
+    foreach ($array as $value) {
+      if ($fn($value)) {
+        return true;
+      }
     }
+    return false;
   }
-  return false;
 }
-
 
 
 function kaartenList($options)
@@ -205,7 +213,6 @@ function kaartenDiv($options)
         onclick="loadKaarten(jQuery, {domain:'<?php echo $domain ?>', domId:'<?php echo $domId ?>', loader:true})">Terug</a>
     </div>
     <?php } ?>
-    </a>
   </div>
 </div>
 
