@@ -1,0 +1,27 @@
+{
+  "name": "kaarten-wordpress",
+  "private": true,
+  "description": "WordPress-plugin met het kaartenoverzicht van theater-tickets",
+  "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "test:env": "wp-env start --config=.wp-env.tests.json",
+    "test:php": "TABLE_PREFIX=wptests_ scripts/tests-cli.sh vendor/bin/phpunit",
+    "test:e2e": "playwright test",
+    "test": "pnpm test:env && pnpm test:php && pnpm test:e2e",
+    "plugin-zip": "scripts/plugin-zip.sh"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.23.0",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@wordpress/env": "^12.3.0"
+  }
+}

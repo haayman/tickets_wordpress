@@ -1,0 +1,99 @@
+[
+  {
+    "id": 26,
+    "title": "De Storm",
+    "description": "<p>Een voorstelling over een schipbreuk.</p>",
+    "active": true,
+    "url": "https://theater.test/de-storm/",
+    "locatie": "Theater Fazant, Deventer",
+    "opmerkingen": "<p>De zaal is <strong>rolstoeltoegankelijk</strong>.</p>",
+    "poster": "https://theater.test/poster-de-storm.jpg",
+    "thumbnail": null,
+    "prijzen": [
+      { "id": 1, "description": "volwassene", "prijs": 15, "role": null },
+      { "id": 2, "description": "kind t/m 12 jaar", "prijs": 7.5, "role": null },
+      { "id": 3, "description": "vrijkaart", "prijs": 0, "role": "speler" }
+    ],
+    "uitvoeringen": [
+      {
+        "id": 100,
+        "aantal_plaatsen": 60,
+        "aanvang": "2020-03-14T19:00:00.000Z",
+        "deur_open": "2020-03-14T18:30:00.000Z",
+        "extra_text": "",
+        "gereserveerd": 60,
+        "wachtlijst": 0,
+        "te_koop": 0,
+        "vrije_plaatsen": 0,
+        "voorstelling": 26,
+        "status": "<b>Uitverkocht</b>"
+      },
+      {
+        "id": 101,
+        "aantal_plaatsen": 60,
+        "aanvang": "2099-03-14T19:00:00.000Z",
+        "deur_open": "2099-03-14T18:30:00.000Z",
+        "extra_text": "",
+        "gereserveerd": 20,
+        "wachtlijst": 0,
+        "te_koop": 0,
+        "vrije_plaatsen": 40,
+        "voorstelling": 26,
+        "status": "<span>40 vrije plaatsen</span>"
+      },
+      {
+        "id": 102,
+        "aantal_plaatsen": 60,
+        "aanvang": "2099-03-15T13:30:00.000Z",
+        "deur_open": "2099-03-15T13:00:00.000Z",
+        "extra_text": "matinee",
+        "gereserveerd": 58,
+        "wachtlijst": 0,
+        "te_koop": 0,
+        "vrije_plaatsen": 2,
+        "voorstelling": 26,
+        "status": "<span>2 vrije plaatsen</span>"
+      },
+      {
+        "id": 103,
+        "aantal_plaatsen": 60,
+        "aanvang": "2099-03-21T19:00:00.000Z",
+        "deur_open": "2099-03-21T18:30:00.000Z",
+        "extra_text": "",
+        "gereserveerd": 60,
+        "wachtlijst": 3,
+        "te_koop": 1,
+        "vrije_plaatsen": 0,
+        "voorstelling": 26,
+        "status": "<b>Uitverkocht</b> wachtlijst: 3, te koop: 1"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Kinderen van de Zee",
+    "description": "<p>Familievoorstelling.</p>",
+    "active": true,
+    "url": null,
+    "locatie": "Buitentheater",
+    "opmerkingen": null,
+    "poster": null,
+    "thumbnail": null,
+    "prijzen": [{ "id": 4, "description": "toegang", "prijs": 10, "role": null }],
+    "uitvoeringen": [
+      {
+        "id": 110,
+        "aantal_plaatsen": 30,
+        "aanvang": "2099-04-01T12:00:00.000Z",
+        "deur_open": "2099-04-01T11:45:00.000Z",
+        "extra_text": "",
+        "gereserveerd": 0,
+        "wachtlijst": 0,
+        "te_koop": 0,
+        "vrije_plaatsen": 30,
+        "voorstelling": 27,
+        "status": "<span>30 vrije plaatsen</span>"
+      }
+    ]
+  }
+]
