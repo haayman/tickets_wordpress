@@ -1,0 +1,29 @@
+[
+  {
+    "id": 66,
+    "title": "<script>alert('titel')</script>Kwaadaardig",
+    "description": "",
+    "active": true,
+    "url": null,
+    "locatie": "<img src=x onerror=alert('locatie')>Zaal",
+    "opmerkingen": "<p onclick=\"alert('opmerking')\">Let op</p><script>alert('opmerking')</script>",
+    "poster": "javascript:alert('poster')",
+    "thumbnail": null,
+    "prijzen": [{ "id": 9, "description": "<b onmouseover=alert(1)>toegang</b>", "prijs": 10, "role": null }],
+    "uitvoeringen": [
+      {
+        "id": 666,
+        "aantal_plaatsen": 10,
+        "aanvang": "2099-05-01T18:00:00.000Z",
+        "deur_open": "2099-05-01T17:30:00.000Z",
+        "extra_text": "<script>alert('extra')</script>",
+        "gereserveerd": 0,
+        "wachtlijst": 0,
+        "te_koop": 0,
+        "vrije_plaatsen": 10,
+        "voorstelling": 66,
+        "status": "<script>alert('status')</script>"
+      }
+    ]
+  }
+]

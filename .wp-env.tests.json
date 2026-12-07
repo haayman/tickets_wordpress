@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "plugins": ["."],
+  "port": 8889,
+  "testsEnvironment": false,
+  "mappings": {
+    "wp-content/mu-plugins/kaarten-e2e.php": "./tests/e2e/mu-plugin/kaarten-e2e.php",
+    "wp-content/mu-plugins/kaarten-fixtures": "./tests/fixtures"
+  }
+}

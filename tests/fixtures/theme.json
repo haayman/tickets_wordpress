@@ -1,0 +1,16 @@
+{
+  "name": "Testtheater",
+  "dark": true,
+  "colors": {
+    "background": "#222222",
+    "surface": "#2b2b2b",
+    "on-surface": "#cccccc",
+    "primary": "#F47E2C",
+    "heading": "#e2e2e2",
+    "muted": "#999999",
+    "border": "#3a3a3a",
+    "button": "#F47E2C",
+    "on-button": "#222222",
+    "warning": "red; } :host { display: none"
+  }
+}
