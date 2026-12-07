@@ -118,6 +118,31 @@ pnpm exec playwright install chromium
 
 ## Installeren op een site
 
-Kopieer `kaarten.php`, `index.php`, `includes/` en `assets/` naar
-`wp-content/plugins/kaarten/` en activeer de plugin. De rest (tests,
-`node_modules`, `vendor`) is alleen voor ontwikkelen.
+Download `kaarten-<versie>.zip` bij de nieuwste
+[release](https://github.com/haayman/tickets_wordpress/releases) en upload die
+in WordPress (Plugins → Nieuwe plugin → Plugin uploaden).
+
+Een nieuwe versie uitbrengen: verhoog de versie in `kaarten.php` (`Version:` in
+de kop en `KAARTEN_VERSION`, gelijk), commit, en push een tag met dat nummer:
+
+```sh
+git tag v2.0.1 && git push origin v2.0.1
+```
+
+GitHub Actions (`.github/workflows/release.yml`) maakt dan de release met de
+zip; past de tag niet bij de versie, dan stopt hij. Zelf een zip maken kan ook:
+
+```sh
+pnpm plugin-zip         # dist/kaarten-<versie>.zip
+```
+
+De zip bevat de map `kaarten/` met alleen de plugin (`kaarten.php`,
+`index.php`, `includes/`, `assets/` en deze README; zie `.gitattributes`). Hij
+wordt met `git archive` gemaakt uit de laatste commit: commit dus eerst. Het
+versienummer komt uit `KAARTEN_VERSION` in `kaarten.php`; verhoog dat (en
+`Version:` in de kop) bij een nieuwe versie.
+
+Bijwerken: upload de nieuwe zip; WordPress biedt aan de geïnstalleerde versie
+te vervangen. Dat werkt alleen als de plugin al in de map `kaarten/` staat.
+Staat een oude versie in een andere map (bv. `tickets_wordpress/`), deactiveer
+en verwijder die dan eerst; de shortcodes op de pagina's blijven staan.
