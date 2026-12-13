@@ -70,7 +70,7 @@ van vandaag en later, met de beschikbaarheid. Een speeldatum en de knop
   alleen op wat een shortcode op de pagina zette: elk overzicht heeft een token
   (`wp_hash` over domein, id en poster); zonder geldig token geen verzoek naar
   buiten. In locatie en opmerkingen
-  mag alleen eenvoudige opmaak (vet, cursief, lijsten, links); kleuren uit
+  mag alleen eenvoudige opmaak (koppen, vet, cursief, lijsten, links); kleuren uit
   `theme.json` worden gecontroleerd. Alleen de domeinen uit de shortcodes worden
   opgehaald.
 

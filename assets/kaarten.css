@@ -90,7 +90,13 @@ a {
   margin: 0;
 }
 
-.kaarten__rich :is(p, ul, ol) {
+/* een kop in de tekst: klein, want hij staat onder een label of titel */
+:is(.kaarten__rich, .kaarten__meta) :is(h2, h3) {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.kaarten__rich :is(h2, h3, p, ul, ol) {
   margin: 0 0 0.4em;
 }
 
@@ -291,7 +297,7 @@ a.kaarten__uitvoering:focus-visible {
   margin: 0 0 4px;
 }
 
-.kaarten__meta p {
+.kaarten__meta :is(h3, p, ul, ol) {
   margin: 0;
 }
 

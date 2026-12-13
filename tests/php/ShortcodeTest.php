@@ -79,7 +79,7 @@ class ShortcodeTest extends WP_UnitTestCase
   {
     $html = self::shortcode('domain=https://kaarten.test id=26');
 
-    $this->assertStringNotContainsString('<h2', $html);
+    $this->assertStringNotContainsString('class="kaarten__title"', $html);
     $this->assertStringContainsString('Theater Fazant, Deventer', $html);
   }
 
@@ -114,6 +114,15 @@ class ShortcodeTest extends WP_UnitTestCase
     $html = self::shortcode('domain=https://kaarten.test id=26');
 
     $this->assertStringContainsString('<strong>rolstoeltoegankelijk</strong>', $html);
+  }
+
+  /**
+   * @testdox een kop in de opmerkingen is h3 onder de titel, en h2 als er geen titel is
+   */
+  public function test_heading_level()
+  {
+    $this->assertStringContainsString('<h3>Toegankelijkheid</h3>', self::shortcode('domain=https://een.test'));
+    $this->assertStringContainsString('<h2>Toegankelijkheid</h2>', self::shortcode('domain=https://kaarten.test id=26'));
   }
 
   /**

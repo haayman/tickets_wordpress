@@ -103,6 +103,25 @@ test("html en scripts uit de API worden niet uitgevoerd", async ({ page }) => {
   expect(dialogs).toEqual([]);
 });
 
+// de locatie komt uit een rich-text-editor (<p>…</p>): de marge daarvan zette de tekst lager dan het label
+test("het label Locatie staat op gelijke hoogte met de locatie zelf", async ({ page }) => {
+  await page.goto("/kaarten-detail/");
+  const facts = page.locator("kaarten-overzicht").locator(".kaarten__facts > div").filter({ hasText: "Locatie" });
+
+  const label = await facts.locator("dt").boundingBox();
+  const locatie = await facts.locator("dd p").boundingBox();
+
+  expect(locatie!.y).toBeCloseTo(label!.y, 0);
+});
+
+test("koppen en opsommingen in de locatie hebben in de lijst geen marge van de browser", async ({ page }) => {
+  await page.goto("/kaarten-lijst/");
+  const locatie = page.locator("kaarten-overzicht").locator(".kaarten__meta").filter({ hasText: "Buitentheater" });
+
+  await expect(locatie.locator("h3")).toHaveCSS("margin", "0px");
+  await expect(locatie.locator("ul")).toHaveCSS("margin", "0px");
+});
+
 test.describe("toegankelijkheid (axe)", () => {
   // alleen het overzicht: wat het WordPress-thema doet, valt buiten deze plugin
   for (const slug of ["lijst", "lijst-poster", "detail", "een", "leeg", "kapot"]) {

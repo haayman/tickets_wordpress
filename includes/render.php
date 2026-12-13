@@ -63,6 +63,7 @@ const KAARTEN_DEFAULT_COLORS = [
 
 /** tags die in locatie en opmerkingen mogen (de kaartsite gebruikt een rich-text-editor) */
 const KAARTEN_ALLOWED_HTML = [
+  'h3' => [],
   'p' => [],
   'br' => [],
   'strong' => [],
@@ -201,6 +202,17 @@ function kaarten_render_unavailable($base_url)
   );
 }
 
+/**
+ * Tekst uit de rich-text-editor, zonder tags die niet mogen. De editor maakt
+ * koppen als h3; staat er geen titel (h2) boven, dan wordt het een h2, zodat er
+ * voor schermlezers geen niveau wordt overgeslagen.
+ */
+function kaarten_render_rich_text($html, $with_title = true)
+{
+  $html = wp_kses($html, KAARTEN_ALLOWED_HTML);
+  return $with_title ? $html : preg_replace('#<(/?)h3\b#i', '<$1h2', $html);
+}
+
 function kaarten_voorstelling_url($base_url, $voorstelling)
 {
   return $base_url . '/voorstelling/' . absint($voorstelling->id);
@@ -247,7 +259,7 @@ function kaarten_render_list(array $voorstellingen, $base_url, DateTimeInterface
       <p class="kaarten__meta"><?php echo esc_html(kaarten_format_date_list($uitvoeringen)); ?></p>
       <?php } ?>
       <?php if (!empty($voorstelling->locatie)) { ?>
-      <div class="kaarten__meta"><?php echo wp_kses($voorstelling->locatie, KAARTEN_ALLOWED_HTML); ?></div>
+      <div class="kaarten__meta"><?php echo kaarten_render_rich_text($voorstelling->locatie); ?></div>
       <?php } ?>
       <?php if ($uitvoeringen && $with_poster) { ?>
       <details class="kaarten__details">
@@ -296,7 +308,7 @@ function kaarten_render_voorstelling($voorstelling, $base_url, DateTimeInterface
       <?php if (!empty($voorstelling->locatie)) { ?>
       <div>
         <dt>Locatie</dt>
-        <dd><?php echo wp_kses($voorstelling->locatie, KAARTEN_ALLOWED_HTML); ?></dd>
+        <dd class="kaarten__rich"><?php echo kaarten_render_rich_text($voorstelling->locatie, $with_title); ?></dd>
       </div>
       <?php } ?>
       <?php if ($prijzen) { ?>
@@ -314,7 +326,7 @@ function kaarten_render_voorstelling($voorstelling, $base_url, DateTimeInterface
       <?php if (!empty($voorstelling->opmerkingen)) { ?>
       <div>
         <dt>Opmerkingen</dt>
-        <dd class="kaarten__rich"><?php echo wp_kses($voorstelling->opmerkingen, KAARTEN_ALLOWED_HTML); ?></dd>
+        <dd class="kaarten__rich"><?php echo kaarten_render_rich_text($voorstelling->opmerkingen, $with_title); ?></dd>
       </div>
       <?php } ?>
     </dl>
