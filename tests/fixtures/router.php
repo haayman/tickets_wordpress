@@ -10,6 +10,7 @@
  * - onbereikbaar.test  geen verbinding
  * - kwaadaardig.test   html en scripts in alle velden (kwaadaardig.json)
  * - live.test          als kaarten.test, voor het live bijwerken (zie hieronder)
+ * - inactief.test      De Storm, niet actief (de lijst is leeg, met id is hij er wel)
  *
  * Elke aanvraag wordt geteld in $GLOBALS['kaarten_test_requests'] (voor de
  * cachetest). Met de optie kaarten_test_vrije_plaatsen ({"101": 3}) krijgen
@@ -61,6 +62,10 @@ function kaarten_test_route($url)
     'leeg.test' => [],
     'kwaadaardig.test' => kaarten_test_fixture('kwaadaardig.json'),
     'live.test' => kaarten_test_fixture('voorstellingen.json'),
+    'inactief.test' => array_map(function ($voorstelling) {
+      $voorstelling->active = false;
+      return $voorstelling;
+    }, array_slice(kaarten_test_fixture('voorstellingen.json'), 0, 1)),
   ];
   $all = isset($voorstellingen[$host]) ? $voorstellingen[$host] : [];
   $vrije_plaatsen = $host === 'live.test' ? (array) get_option('kaarten_test_vrije_plaatsen', []) : [];
@@ -73,7 +78,9 @@ function kaarten_test_route($url)
   }
 
   if ($path === '/api/voorstelling') {
-    return kaarten_test_response(200, $all);
+    return kaarten_test_response(200, array_values(array_filter($all, function ($voorstelling) {
+      return $voorstelling->active;
+    })));
   }
   if (preg_match('#^/api/voorstelling/(\d+)$#', $path, $match)) {
     foreach ($all as $voorstelling) {

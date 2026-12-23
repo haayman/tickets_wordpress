@@ -112,9 +112,14 @@ function kaarten_render_content($base_url, $id, $with_poster, $max_age = null)
   if ($id) {
     // de pagina gaat al over deze voorstelling: geen titel
     $voorstelling = kaarten_get_voorstelling($base_url, $id, $max_age);
-    return $voorstelling
-      ? kaarten_render_voorstelling($voorstelling, $base_url, $now, false, $with_poster)
-      : kaarten_render_unavailable($base_url);
+    if (!$voorstelling) {
+      return kaarten_render_unavailable($base_url);
+    }
+    // de API geeft met een id ook niet-actieve voorstellingen: die zijn niet te bestellen
+    if (isset($voorstelling->active) && !$voorstelling->active) {
+      return kaarten_render_message('Voor deze voorstelling zijn op dit moment geen kaarten te koop.');
+    }
+    return kaarten_render_voorstelling($voorstelling, $base_url, $now, false, $with_poster);
   }
   $voorstellingen = kaarten_get_voorstellingen($base_url, $max_age);
   if ($voorstellingen === null) {

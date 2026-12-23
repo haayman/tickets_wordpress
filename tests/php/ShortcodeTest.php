@@ -84,6 +84,18 @@ class ShortcodeTest extends WP_UnitTestCase
   }
 
   /**
+   * @testdox met id van een niet-actieve voorstelling: een melding, niets te bestellen
+   */
+  public function test_detail_inactive()
+  {
+    $html = self::shortcode('domain=https://inactief.test id=26');
+
+    $this->assertStringContainsString('geen kaarten te koop', $html);
+    $this->assertStringNotContainsString('uitvoering_id=', $html);
+    $this->assertStringNotContainsString('Kaarten bestellen', $html);
+  }
+
+  /**
    * @testdox één actieve voorstelling: meteen de details, met titel
    */
   public function test_single_voorstelling()
